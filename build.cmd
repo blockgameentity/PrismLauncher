@@ -3,6 +3,9 @@ set JAVA_HOME=C:\Users\knight\scoop\apps\openjdk8-redhat\current
 rmdir /Q /S src
 git clone --recurse-submodules https://github.com/PrismLauncher/PrismLauncher.git src
 cd src
+REM gh pr checkout 2069
+REM git switch develop
+REM git merge feature/java-downloader develop
 dotnet-script ../build/applyPatches.csx
 cmake -Bbuild -DCMAKE_INSTALL_PREFIX=install -DENABLE_LTO=ON -DCMAKE_PREFIX_PATH=C:\Qt\6.6.2\msvc2019_64\lib\cmake
 cmake --build build --config Release -- /p:UseMultiToolTask=true /p:EnforceProcessCountAcrossBuilds=true
