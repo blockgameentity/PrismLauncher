@@ -5,7 +5,7 @@ echo Also dotnet-script: dotnet tool install -g dotnet-script
 echo.
 pause >nul
 call "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat"
-set JAVA_HOME=C:\Users\knight\scoop\apps\openjdk8-redhat\current
+set JAVA_HOME=%userprofile%\scoop\apps\openjdk8-redhat\current
 rmdir /Q /S src
 git clone --recurse-submodules https://github.com/PrismLauncher/PrismLauncher.git src
 cd src
@@ -18,6 +18,7 @@ cmake --build build --config Release -- /p:UseMultiToolTask=true /p:EnforceProce
 cmake --install build --config Release
 
 pause
+
 
 
 
