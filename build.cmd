@@ -13,10 +13,11 @@ REM gh pr checkout 2069
 REM git switch develop
 REM git merge feature/java-downloader develop
 dotnet-script ../build/applyPatches.csx
-cmake -Bbuild -DCMAKE_INSTALL_PREFIX=install -DENABLE_LTO=ON -DCMAKE_PREFIX_PATH=C:\Qt\6.6.2\msvc2019_64\lib\cmake
+cmake -Bbuild -DCMAKE_INSTALL_PREFIX=install -DENABLE_LTO=ON -DCMAKE_PREFIX_PATH=C:\Qt\6.6.2\msvc2019_64\lib\cmake -DCMAKE_TOOLCHAIN_FILE=%userprofile%/scoop/apps/vcpkg/current/scripts/buildsystems/vcpkg.cmake
 cmake --build build --config Release -- /p:UseMultiToolTask=true /p:EnforceProcessCountAcrossBuilds=true
 cmake --install build --config Release
 
 pause
+
 
 
